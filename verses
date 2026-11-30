@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Bible Verses</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #e9f5e9, #f8f5e9);
+    color: #243c2c;
+}
+
+header {
+    text-align: center;
+    padding: 35px 15px;
+    background: #1e5631;
+    color: white;
+}
+
+header h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 16px;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.progress-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+.progress-bar {
+    height: 14px;
+    background: #e0e0e0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 12px;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    transition: width 0.4s;
+}
+
+.verse {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    margin-bottom: 15px;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px #00000010;
+    border-left: 5px solid #4b8b52;
+}
+
+.verse-content {
+    flex: 1;
+}
+
+.verse h3 {
+    color: #1e5631;
+    margin-top: 0;
+}
+
+.verse p {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    border: none;
+    padding: 12px 17px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+}
+
+.tick {
+    background: #d8f5dc;
+    color: #237a34;
+}
+
+.cross {
+    background: #ffe0e0;
+    color: #c62828;
+}
+
+button:hover {
+    transform: scale(1.07);
+}
+
+.completed {
+    border-left-color: #22c55e;
+    background: #f0fff3;
+}
+
+.skipped {
+    border-left-color: #ef4444;
+}
+
+.reset {
+    display: block;
+    margin: 25px auto;
+    background: #1e5631;
+    color: white;
+    padding: 14px 25px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #42634c;
+}
+
+@media(max-width:600px) {
+    .verse {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buttons {
+        justify-content: flex-end;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>☀ Morning Bible Verses</h1>
+    <p>Begin your day with God, faith, courage and peace.</p>
+    <p>May the Lord guide you through your school day.</p>
+</header>
+
+<div class="container">
+
+    <div class="progress-box">
+        <h2>Today's Progress</h2>
+        <p id="progressText">0 of 20 verses completed</p>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </div>
+
+    <div id="verseList"></div>
+
+    <button class="reset" onclick="resetDay()">
+        Reset Today's Progress
+    </button>
+
+</div>
+
+<footer>
+    ✝ Walk with God every day ✝
+</footer>
+
+<script>
+const verses = [
+{
+title: "Proverbs 3:5",
+text: "Trust in the LORD with all thine heart; and lean not unto thine own understanding."
+},
+{
+title: "Philippians 4:13",
+text: "I can do all things through Christ which strengtheneth me."
+},
+{
+title: "Joshua 1:9",
+text: "Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest."
+},
+{
+title: "Psalm 56:3",
+text: "What time I am afraid, I will trust in thee."
+},
+{
+title: "Matthew 5:16",
+text: "Let your light so shine before men, that they may see your good works, and glorify your Father which is in heaven."
+},
+{
+title: "Psalm 118:24",
+text: "This is the day which the LORD hath made; we will rejoice and be glad in it."
+},
+{
+title: "Proverbs 16:3",
+text: "Commit thy works unto the LORD, and thy thoughts shall be established."
+},
+{
+title: "Isaiah 41:10",
+text: "Fear thou not; for I am with thee: be not dismayed; for I am thy God."
+},
+{
+title: "Colossians 3:23",
+text: "And whatsoever ye do, do it heartily, as to the Lord, and not unto men."
+},
+{
+title: "Psalm 23:1",
+text: "The LORD is my shepherd; I shall not want."
+},
+{
+title: "James 1:5",
+text: "If any of you lack wisdom, let him ask of God, that giveth to all men liberally."
+},
+{
+title: "Psalm 121:8",
+text: "The LORD shall preserve thy going out and thy coming in from this time forth, and even for evermore."
+},
+{
+title: "Ephesians 6:10",
+text: "Finally, my brethren, be strong in the Lord, and in the power of his might."
+},
+{
+title: "Proverbs 18:10",
+text: "The name of the LORD is a strong tower: the righteous runneth into it, and is safe."
+},
+{
+title: "Matthew 6:33",
+text: "But seek ye first the kingdom of God, and his righteousness; and all these things shall be added unto you."
+},
+{
+title: "Psalm 19:14",
+text: "Let the words of my mouth, and the meditation of my heart, be acceptable in thy sight, O LORD."
+},
+{
+title: "1 Corinthians 16:14",
+text: "Let all your things be done with charity."
+},
+{
+title: "Psalm 46:1",
+text: "God is our refuge and strength, a very present help in trouble."
+},
+{
+title: "Proverbs 4:23",
+text: "Keep thy heart with all diligence; for out of it are the issues of life."
+},
+{
+title: "Numbers 6:24",
+text: "The LORD bless thee, and keep thee."
+}
+];
+
+const today = new Date().toISOString().slice(0,10);
+const storageKey = "morningBible_" + today;
+
+let completed = JSON.parse(localStorage.getItem(storageKey) || "{}");
+
+function renderVerses() {
+    const list = document.getElementById("verseList");
+    list.innerHTML = "";
+
+    verses.forEach((verse, index) => {
+        const status = completed[index] || "";
+
+        const card = document.createElement("div");
+        card.className = "verse";
+
+        if (status === "done") card.classList.add("completed");
+        if (status === "skipped") card.classList.add("skipped");
+
+        card.innerHTML = `
+            <div class="verse-content">
+                <h3>${index + 1}. ${verse.title}</h3>
+                <p>${verse.text}</p>
+                <small>${status === "done" ? "✓ Completed" :
+                status === "skipped" ? "✕ Not completed" : "Pending"}</small>
+            </div>
+            <div class="buttons">
+                <button class="tick" title="Complete verse"
+                onclick="markVerse(${index}, 'done')">✓</button>
+                <button class="cross" title="Not completed"
+                onclick="markVerse(${index}, 'skipped')">✕</button>
+            </div>
+        `;
+
+        list.appendChild(card);
+    });
+
+    updateProgress();
+}
+
+function markVerse(index, status) {
+    const previousStatus = completed[index];
+
+    completed[index] = status;
+    localStorage.setItem(storageKey, JSON.stringify(completed));
+    renderVerses();
+
+    if (status === "done" && previousStatus !== "done") {
+        speak("You have completed the verse for the day. May God bless you.");
+    }
+}
+
+function updateProgress() {
+    const count = Object.values(completed).filter(v => v === "done").length;
+
+    document.getElementById("progressText").innerText =
+        count + " of " + verses.length + " verses completed";
+
+    document.getElementById("progressFill").style.width =
+        (count / verses.length * 100) + "%";
+}
+
+function speak(message) {
+    if (!("speechSynthesis" in window)) {
+        alert(message);
+        return;
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(message);
+    speech.lang = "en-US";
+    speech.rate = 1;
+    speech.pitch = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+
+function resetDay() {
+    if (confirm("Are you sure you want to reset today's progress?")) {
+        completed = {};
+        localStorage.removeItem(storageKey);
+        renderVerses();
+    }
+}
+
+renderVerses();
+</script>
+
+</body>
+</html>
